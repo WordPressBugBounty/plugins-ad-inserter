@@ -4967,7 +4967,7 @@ abstract class ai_CodeBlock extends ai_BaseCodeBlock {
 
             $processed_code =
               $debug_html_code .
-              "<div class='no-visibility-check ai-check-{$block_id}' data-insertion-position='after' data-selector='.ai-check-{$block_id}' data-code='" . $ai_code . " data-code-hash='" . $code_hash .
+              "<div class='no-visibility-check ai-check-{$block_id}' data-insertion-position='after' data-selector='.ai-check-{$block_id}' data-code='" . $ai_code . "' data-code-hash='" . $code_hash .
               "'{$fallback_data} data-block='{$this->number}'>{$ai_check_block_html_code}</div>\n";
 
             if (!get_disable_js_code ()) {

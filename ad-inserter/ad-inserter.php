@@ -5,7 +5,7 @@
 
 /*
 Plugin Name: Ad Inserter
-Version: 2.8.21
+Version: 2.8.22
 Description: Ad management with many advanced advertising features to insert ads at optimal positions
 Author: Igor Funa
 Author URI: http://igorfuna.com/
@@ -20,6 +20,12 @@ License: GPLv3
 /*
 
 Change Log
+
+Ad Inserter 2.8.22 - 2026-12-05
+- Security fix for Cross Site Scripting (XSS) (credits to Dthangws)
+- Fix for limits and cookie client side check code
+- Fix for PDF reports when wp_content is not in root WP folder (Pro only)
+- Few minor bug fixes, cosmetic changes and code improvements
 
 Ad Inserter 2.8.21 - 2026-11-17
 - Security fix for Cross Site Scripting (XSS) (credits to Filip Kowalski)
@@ -10256,10 +10262,10 @@ function ai_process_shortcode (&$block, $atts) {
 
       $default_value = null;
       if (trim ($parameters ['data']) != '') {
-        $custom_field_value = trim ($parameters ['data']);
+        $custom_field_value = sanitize_text_field (trim ($parameters ['data']));
 
         if ($parameters ['data'][0] == ':') {
-          $default_value = substr ($parameters ['data'], 1);
+          $default_value = sanitize_text_field (substr ($parameters ['data'], 1));
         } else {
             $ai_wp_data [AI_CUSTOM_FIELDS][$custom_field_name] = $custom_field_value;
 
@@ -10285,7 +10291,7 @@ function ai_process_shortcode (&$block, $atts) {
     if ($parameters ['url-parameter'] != '') {
       $url_parameter = trim ($parameters ['url-parameter']);
 
-      $parameter = isset ($_GET [$url_parameter]) && is_string ($_GET [$url_parameter]) ? esc_js (htmlspecialchars ($_GET [$url_parameter], ENT_QUOTES)) : '';
+      $parameter = isset ($_GET [$url_parameter]) && is_string ($_GET [$url_parameter]) ? esc_attr (esc_js (htmlspecialchars ($_GET [$url_parameter], ENT_QUOTES))) : '';
 
       return str_replace (array ('[', ']', '%5B', '%5D'), array ('&lsqb;', '&rsqb;', '&lsqb;', '&rsqb;'), $parameter);
     }
@@ -13646,5 +13652,4 @@ if (!class_exists ('ai_widget')) {
       add_action ('admin_notices', 'ai_activation_error');
     }
   }
-
 
